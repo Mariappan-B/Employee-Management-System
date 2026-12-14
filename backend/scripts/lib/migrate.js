@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { env } from '../../src/config/env.js';
 
-const DATABASE_DIR = fileURLToPath(new URL('../../../database/', import.meta.url));
+const DATABASE_DIR = fileURLToPath(new URL('../../database/', import.meta.url));
 const DATABASE_NAME_PATTERN = /^[A-Za-z0-9_]+$/;
 
 function assertDatabaseName(databaseName) {
