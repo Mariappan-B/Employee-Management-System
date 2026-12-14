@@ -431,6 +431,19 @@ npm run build
 
 The production build is written to `frontend/dist`.
 
+### Verified results (14 December 2026)
+
+| Check | Command | Result |
+|---|---|---|
+| Backend integration suite | `npm test` (backend) | **49 passed, 0 failed**, ~20 s |
+| Frontend lint | `npm run lint` (frontend) | **0 errors, 0 warnings** |
+| Frontend production build | `npm run build` (frontend) | **success** (`dist/` generated) |
+| Dependency audit | `npm audit --omit=dev` (both) | **0 vulnerabilities** |
+| Dev database preserved | manual MySQL query | **1 user, 1 employee, 5 departments** unchanged; all linked correctly |
+| Migration rerun | `npm run migrate` | reports up to date; no data loss |
+| Bootstrap CLI | temporary database | created ADMIN, idempotent on second run, password never printed |
+| Live API smoke test | `/api/health`, `/api/auth/csrf`, anonymous `/api/auth/me` | **200 / 200 / 401** with security headers |
+
 ### Manual smoke test
 
 ```powershell

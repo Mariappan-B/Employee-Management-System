@@ -11,8 +11,7 @@ import {
 } from 'lucide-react';
 import api, { getErrorMessage, unwrap } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { humanizeAction, initials, relativeTime, statusClass } from '../utils/format';
-
+import { formatDate, humanizeAction, initials, relativeTime, statusClass } from '../utils/format';
 export default function Dashboard() {
   const { isAdmin, user } = useAuth();
   const [data, setData] = useState(null);
@@ -227,7 +226,7 @@ function UserDashboard({ data, user }) {
               <dl className="detail-grid">
                 <div><dt>Department</dt><dd>{profile.department_name || 'Unassigned'}</dd></div>
                 <div><dt>Work email</dt><dd>{profile.email}</dd></div>
-                <div><dt>Hire date</dt><dd>{profile.hire_date}</dd></div>
+                <div><dt>Hire date</dt><dd>{formatDate(profile.hire_date)}</dd></div>
               </dl>
             </div>
           ) : (

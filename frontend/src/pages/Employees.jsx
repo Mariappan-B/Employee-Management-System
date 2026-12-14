@@ -22,6 +22,7 @@ export default function Employees() {
   const { isAdmin } = useAuth();
   const [employees, setEmployees] = useState([]);
   const [departments, setDepartments] = useState([]);
+  const [users, setUsers] = useState([]);
   const [access, setAccess] = useState({ restricted: !isAdmin });
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0, limit: PAGE_SIZE });
   const [search, setSearch] = useState('');
@@ -66,6 +67,23 @@ export default function Employees() {
   useEffect(() => {
     load(1);
   }, [load]);
+
+  useEffect(() => {
+    if (!isAdmin) {
+      setUsers([]);
+      return undefined;
+    }
+    let cancelled = false;
+    api
+      .get('/users', { params: { limit: 100, sort: 'name', order: 'asc' } })
+      .then(response => {
+        if (!cancelled) setUsers(unwrap(response).users || []);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin]);
 
   async function saveEmployee(payload) {
     const response = editing
@@ -277,6 +295,7 @@ export default function Employees() {
           open={modalOpen}
           employee={editing}
           departments={departments}
+          users={users}
           onClose={() => { setModalOpen(false); setEditing(null); }}
           onSave={saveEmployee}
         />

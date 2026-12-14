@@ -66,7 +66,11 @@ api.interceptors.response.use(
       }
     }
 
-    if (response?.status === 401 && !config?.skipAuthEvent) {
+    const sessionRejected =
+      response?.status === 401 ||
+      (response?.status === 403 && String(response?.data?.code || '').startsWith('ACCOUNT_'));
+
+    if (sessionRejected && !config?.skipAuthEvent) {
       // AuthContext listens for this and clears the local session so route
       // guards send the user back to the login page.
       window.dispatchEvent(new Event('auth:unauthorized'));

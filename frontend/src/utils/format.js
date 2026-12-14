@@ -55,6 +55,9 @@ export function statusClass(status) {
 
 export function initials(person) {
   if (!person) return '?';
-  if (person.first_name) return `${person.first_name.charAt(0)}${person.last_name?.charAt(0) || ''}`.toUpperCase();
-  return String(person.name || '?').charAt(0).toUpperCase();
+  if (person.first_name) {
+    return `${person.first_name.charAt(0)}${person.last_name?.charAt(0) || ''}`.toUpperCase();
+  }
+  const parts = String(person.name || '?').trim().split(/\s+/).filter(Boolean);
+  return parts.slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase() || '?';
 }
