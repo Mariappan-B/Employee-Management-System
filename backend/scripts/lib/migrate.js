@@ -19,6 +19,7 @@ function connectionOptions(extra = {}) {
     port: env.db.port,
     user: env.db.user,
     password: env.db.password,
+    allowPublicKeyRetrieval: true,
     charset: 'utf8mb4',
     ...extra
   };
