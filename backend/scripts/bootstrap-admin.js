@@ -5,6 +5,7 @@ import pool from '../src/config/db.js';
 import { AUDIT_ACTIONS, recordAudit } from '../src/services/audit.service.js';
 import { hashPassword, validatePasswordStrength } from '../src/utils/password.js';
 import { EMAIL_REGEX } from '../src/utils/validation.js';
+import { emitKeypressEvents } from 'node:readline';
 function parseArgs(argv) {
   const options = {};
   for (let index = 0; index < argv.length; index += 1) {
@@ -41,7 +42,7 @@ async function promptHidden(question) {
     throw new Error('Cannot prompt for a password without a TTY. Use --password-stdin or ADMIN_PASSWORD.');
   }
 
-  readline.emitKeypressEvents(input);
+ emitKeypressEvents(input);
   input.resume();
   input.setRawMode(true);
   input.setEncoding('utf8');
