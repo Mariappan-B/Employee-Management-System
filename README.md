@@ -498,3 +498,7 @@ Known limitations / follow-ups:
 | Login says account locked | Wait for `LOGIN_LOCK_MINUTES`, or have an administrator reactivate/unlock the account. |
 | `EADDRINUSE` | Change `PORT` or stop the process using it: `Get-NetTCPConnection -LocalPort 5000`. |
 | Tests cannot create a database | Ensure the MySQL user may create/drop `employee_management_test` and `employee_management_migration_test`. |
+
+## Live Link
+
+https://employee-management-system-lemon-ten.vercel.app/login
